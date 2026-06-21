@@ -1,0 +1,1851 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { 
+  ShoppingBag, 
+  User, 
+  Menu, 
+  X, 
+  ChevronRight, 
+  ChevronLeft, 
+  Phone, 
+  MapPin, 
+  TrendingUp, 
+  Plus, 
+  Minus, 
+  Trash2, 
+  Settings, 
+  Lock, 
+  CheckCircle, 
+  DollarSign, 
+  Package, 
+  BarChart2, 
+  Sparkles, 
+  Share2, 
+  Heart,
+  Eye,
+  Check,
+  Award,
+  Globe,
+  Filter,
+  ArrowRight
+} from 'lucide-react';
+
+const INITIAL_PRODUCTS = [
+  {
+    id: 1,
+    name: "The Ivory Blossom Anarkali",
+    category: "Ethnic Wear",
+    price: 4899,
+    rating: 4.9,
+    reviews: 18,
+    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
+    description: "An exquisite ivory canvas crafted with 100% pure premium Indian cotton. Designed with handcrafted floral blocks, delicate gold thread accents, and traditional tiered flair.",
+    details: "This classic silhouette features premium breathability, hand-turned hems, and micro-embroidery along the neckline. Crafted directly in Hyderabad.",
+    badge: "Bestseller",
+    sizes: ["32 (S)", "34 (M)", "36 (L)", "38 (XL)"],
+    stock: 12
+  },
+  {
+    id: 2,
+    name: "The Amber Dust Kaftan Set",
+    category: "Fusion Wear",
+    price: 3590,
+    rating: 4.8,
+    reviews: 14,
+    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
+    description: "Flowing luxury meets everyday comfort. Tailored with handspun cotton weave with golden mustard dye and structured waist drawstrings.",
+    details: "Complete with relaxed wide-leg trousers. Pre-washed for optimal softness and guaranteed zero shrinkage.",
+    badge: "New Arrival",
+    sizes: ["32 (S)", "34 (M)", "36 (L)"],
+    stock: 8
+  },
+  {
+    id: 3,
+    name: "Midnight Indigo Straight Kurta",
+    category: "Ethnic Wear",
+    price: 2999,
+    rating: 4.7,
+    reviews: 22,
+    image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80",
+    description: "Deep, celestial indigo dyed using authentic organic vats. A modern straight-cut silhouette with subtle high-collar detail.",
+    details: "Features fine cotton cambric that gets softer with every wash. Designed to carry you from formal meetings to elegant evening soirées.",
+    badge: "Limited Edition",
+    sizes: ["32 (S)", "34 (M)", "36 (L)", "38 (XL)"],
+    stock: 15
+  },
+  {
+    id: 4,
+    name: "Nilgiri Sage A-Line Dress",
+    category: "Contemporary",
+    price: 3850,
+    rating: 4.9,
+    reviews: 11,
+    image: "https://images.unsplash.com/photo-1609357518652-6cf0416f0cbe?auto=format&fit=crop&w=800&q=80",
+    description: "Inspired by the misty hills of Nilgiris, this soft sage cotton maxi dress features delicate pintuck folds and structured premium pleats.",
+    details: "Concealed deep pockets, hand-carved coconut shell buttons, and rich tailored sleeves for high comfort.",
+    badge: "Artisanal",
+    sizes: ["34 (M)", "36 (L)", "38 (XL)"],
+    stock: 9
+  },
+  {
+    id: 5,
+    name: "Gulabi Motif Chanderi Cotton",
+    category: "Ethnic Wear",
+    price: 5200,
+    rating: 5.0,
+    reviews: 9,
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+    description: "Soft rose motif cotton panels fused with Chanderi cotton yarn. Features a glossy natural finish and shimmering golden zari borders.",
+    details: "Includes custom luxury cotton slip and sheer dupatta featuring traditional motifs.",
+    badge: "Royal Collection",
+    sizes: ["32 (S)", "34 (M)", "36 (L)", "38 (XL)"],
+    stock: 6
+  },
+  {
+    id: 6,
+    name: "Thar Oasis Desert Tunic",
+    category: "Contemporary",
+    price: 3100,
+    rating: 4.6,
+    reviews: 16,
+    image: "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?auto=format&fit=crop&w=800&q=80",
+    description: "Light beige organic cotton thread weaving that breathes easily in the desert heat. Clean structured shoulders with a dynamic asymmetric hemline.",
+    details: "Exquisite back slit detailing and premium self-tie fabric belts.",
+    badge: "Summer Essential",
+    sizes: ["32 (S)", "34 (M)", "36 (L)"],
+    stock: 14
+  },
+  {
+    id: 7,
+    name: "Kora Silk-Cotton Elegance Set",
+    category: "Ethnic Wear",
+    price: 6499,
+    rating: 4.9,
+    reviews: 25,
+    image: "https://images.unsplash.com/photo-1610030469668-93535c17b6b3?auto=format&fit=crop&w=800&q=80",
+    description: "Rich traditional unbleached raw-cotton styling paired with silk highlights. Offers supreme volume and structural premium posture.",
+    details: "Perfect for high-profile festive events. Features intricate hand-cut gota patti embroidery on pure cotton bases.",
+    badge: "Exclusive",
+    sizes: ["34 (M)", "36 (L)", "38 (XL)"],
+    stock: 4
+  },
+  {
+    id: 8,
+    name: "Royal Crimson Coord Set",
+    category: "Contemporary",
+    price: 4290,
+    rating: 4.8,
+    reviews: 13,
+    image: "https://images.unsplash.com/photo-1561932750-756182869407?auto=format&fit=crop&w=800&q=80",
+    description: "Deep crimson hand-loomed luxury cotton separates. A premium tailored crop blazer style paired with flattering high-rise cotton trousers.",
+    details: "Double lined with premium mulmul cotton fabric for peak luxury tactile touch.",
+    badge: "Trendsetter",
+    sizes: ["32 (S)", "34 (M)", "36 (L)", "38 (XL)"],
+    stock: 10
+  },
+  {
+    id: 9,
+    name: "Monsoon Breeze Handloom Dress",
+    category: "Fusion Wear",
+    price: 3750,
+    rating: 4.7,
+    reviews: 20,
+    image: "https://images.unsplash.com/photo-1610030470298-40529994b28c?auto=format&fit=crop&w=800&q=80",
+    description: "Airy sky-blue handloom weave featuring a soft checkered texture and comfortable elasticized waist structure.",
+    details: "Ethically farmed cotton sourced straight from artisan cooperatives in South India.",
+    badge: "Sustainable Choice",
+    sizes: ["32 (S)", "34 (M)", "36 (L)"],
+    stock: 11
+  },
+  {
+    id: 10,
+    name: "Shalimar Emerald Peplum",
+    category: "Fusion Wear",
+    price: 3400,
+    rating: 4.8,
+    reviews: 15,
+    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
+    description: "Deep jewel-toned emerald peplum top built in high-strength premium cotton cambric with hand-done dynamic gold block stamps.",
+    details: "Flared sleeves with custom gold tilla piping. Pairs beautifully with high-rise golden trousers or denim.",
+    badge: "Crafted Luxury",
+    sizes: ["32 (S)", "34 (M)", "36 (L)", "38 (XL)"],
+    stock: 7
+  },
+  {
+    id: 11,
+    name: "Lotus Pond Tiered Maxi",
+    category: "Contemporary",
+    price: 4950,
+    rating: 4.9,
+    reviews: 31,
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+    description: "Multi-tiered dynamic cotton dress detailing a gorgeous hand-painted botanical lotus garden dream. Exceptionally soft and romantic.",
+    details: "Features adjustable shoulder straps, absolute luxury inner cotton lining, and elegant lace details.",
+    badge: "Highly Rated",
+    sizes: ["32 (S)", "34 (M)", "36 (L)", "38 (XL)"],
+    stock: 5
+  }
+];
+
+const INITIAL_ORDERS = [
+  { id: "TS-9831", name: "Ananya Sharma", phone: "9876543210", address: "H.No 4-12, Jubilee Hills, Hyderabad", items: [{ name: "The Ivory Blossom Anarkali", size: "34 (M)", price: 4899, qty: 1 }], total: 4899, status: "Delivered", date: "2026-06-18" },
+  { id: "TS-9832", name: "Priyanka Reddy", phone: "9123456780", address: "Flat 402, Gachibowli, Hyderabad", items: [{ name: "Midnight Indigo Straight Kurta", size: "36 (L)", price: 2999, qty: 1 }, { name: "Thar Oasis Desert Tunic", size: "36 (L)", price: 3100, qty: 1 }], total: 6099, status: "Shipped", date: "2026-06-20" },
+  { id: "TS-9833", name: "Meera Nair", phone: "9988776655", address: "B-22, Banjara Hills Rd 12, Hyderabad", items: [{ name: "Gulabi Motif Chanderi Cotton", size: "32 (S)", price: 5200, qty: 1 }], total: 5200, status: "Processing", date: "2026-06-21" }
+];
+
+const INITIAL_VISITORS = [
+  { day: "Mon", visitors: 340, sales: 12000 },
+  { day: "Tue", visitors: 420, sales: 15400 },
+  { day: "Wed", visitors: 480, sales: 18200 },
+  { day: "Thu", visitors: 410, sales: 14000 },
+  { day: "Fri", visitors: 560, sales: 24500 },
+  { day: "Sat", visitors: 780, sales: 38000 },
+  { day: "Sun", visitors: 920, sales: 49200 }
+];
+
+export default function App() {
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
+  const [orders, setOrders] = useState(INITIAL_ORDERS);
+  const [cart, setCart] = useState([]);
+  const [view, setView] = useState('home'); // 'home' | 'shop' | 'product-detail' | 'about' | 'contact' | 'admin'
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('featured');
+  
+  // Cart & Checkout logic
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart' | 'details' | 'success'
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
+  const [customerAddress, setCustomerAddress] = useState('');
+  const [lastCompletedOrder, setLastCompletedOrder] = useState(null);
+  
+  // Custom size selection state for detail view
+  const [selectedSize, setSelectedSize] = useState('');
+
+  // Admin states
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
+  const [adminPassword, setAdminPassword] = useState('');
+  const [adminError, setAdminError] = useState('');
+  const [activeAdminTab, setActiveAdminTab] = useState('analytics'); // 'analytics' | 'orders' | 'inventory'
+  
+  // Product Form State (for adding/editing)
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [productForm, setProductForm] = useState({
+    name: '', category: 'Ethnic Wear', price: '', description: '', details: '', image: '', badge: '', sizes: '32 (S), 34 (M), 36 (L), 38 (XL)', stock: ''
+  });
+
+  // Scroll to top helper
+  const navigateTo = (newView) => {
+    setView(newView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const addToCart = (product, size) => {
+    if (!size) {
+      alert("Please select your tailored size.");
+      return;
+    }
+    const cartItemId = `${product.id}-${size}`;
+    const existingIndex = cart.findIndex(item => item.cartId === cartItemId);
+    
+    if (existingIndex > -1) {
+      const updatedCart = [...cart];
+      updatedCart[existingIndex].qty += 1;
+      setCart(updatedCart);
+    } else {
+      setCart([...cart, {
+        ...product,
+        cartId: cartItemId,
+        selectedSize: size,
+        qty: 1
+      }]);
+    }
+    setIsCartOpen(true);
+  };
+
+  const updateCartQty = (cartId, delta) => {
+    const updatedCart = cart.map(item => {
+      if (item.cartId === cartId) {
+        const newQty = item.qty + delta;
+        return { ...item, qty: newQty < 1 ? 1 : newQty };
+      }
+      return item;
+    });
+    setCart(updatedCart);
+  };
+
+  const removeFromCart = (cartId) => {
+    setCart(cart.filter(item => item.cartId !== cartId));
+  };
+
+  const cartTotal = useMemo(() => {
+    return cart.reduce((total, item) => total + (item.price * item.qty), 0);
+  }, [cart]);
+
+  const handleCheckout = (e) => {
+    e.preventDefault();
+    if (!customerName || !customerPhone || !customerAddress) {
+      alert("Please complete all shipping details.");
+      return;
+    }
+
+    const newOrder = {
+      id: `TS-${Math.floor(1000 + Math.random() * 9000)}`,
+      name: customerName,
+      phone: customerPhone,
+      address: customerAddress,
+      items: cart.map(item => ({ name: item.name, size: item.selectedSize, price: item.price, qty: item.qty })),
+      total: cartTotal,
+      status: "Processing",
+      date: new Date().toISOString().split('T')[0]
+    };
+
+    setOrders([newOrder, ...orders]);
+    setLastCompletedOrder(newOrder);
+    setCart([]);
+    setCheckoutStep('success');
+    
+    // Reset Form
+    setCustomerName('');
+    setCustomerPhone('');
+    setCustomerAddress('');
+  };
+
+  const handleAdminLogin = (e) => {
+    e.preventDefault();
+    if (adminPassword === "hardik1234") {
+      setIsAdminLoggedIn(true);
+      setAdminError('');
+    } else {
+      setAdminError('Invalid credentials. Access Denied.');
+    }
+  };
+
+  const handleAdminLogout = () => {
+    setIsAdminLoggedIn(false);
+    setAdminPassword('');
+  };
+
+  // Dynamic analytic cards computing in real-time
+  const totalRevenue = useMemo(() => {
+    return orders.reduce((sum, order) => order.status !== 'Cancelled' ? sum + order.total : sum, 0);
+  }, [orders]);
+
+  const salesCompletedCount = useMemo(() => {
+    return orders.filter(order => order.status !== 'Cancelled').length;
+  }, [orders]);
+
+  const activeVisitorsToday = 948;
+
+  // Add/Edit products logic
+  const handleProductSubmit = (e) => {
+    e.preventDefault();
+    const formattedProduct = {
+      id: editingProduct ? editingProduct.id : products.length + 1,
+      name: productForm.name,
+      category: productForm.category,
+      price: parseFloat(productForm.price) || 0,
+      rating: editingProduct ? editingProduct.rating : 5.0,
+      reviews: editingProduct ? editingProduct.reviews : 1,
+      image: productForm.image || "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+      description: productForm.description,
+      details: productForm.details,
+      badge: productForm.badge,
+      sizes: productForm.sizes.split(',').map(s => s.trim()),
+      stock: parseInt(productForm.stock) || 10
+    };
+
+    if (editingProduct) {
+      setProducts(products.map(p => p.id === editingProduct.id ? formattedProduct : p));
+      setEditingProduct(null);
+    } else {
+      setProducts([...products, formattedProduct]);
+    }
+
+    setProductForm({
+      name: '', category: 'Ethnic Wear', price: '', description: '', details: '', image: '', badge: '', sizes: '32 (S), 34 (M), 36 (L), 38 (XL)', stock: ''
+    });
+  };
+
+  const startEditProduct = (prod) => {
+    setEditingProduct(prod);
+    setProductForm({
+      name: prod.name,
+      category: prod.category,
+      price: prod.price.toString(),
+      description: prod.description,
+      details: prod.details,
+      image: prod.image,
+      badge: prod.badge || '',
+      sizes: prod.sizes.join(', '),
+      stock: prod.stock.toString()
+    });
+  };
+
+  const deleteProduct = (id) => {
+    if (confirm("Are you sure you want to remove this design?")) {
+      setProducts(products.filter(p => p.id !== id));
+    }
+  };
+
+  // Computed & filtered product inventory
+  const filteredProducts = useMemo(() => {
+    let list = [...products];
+    if (categoryFilter !== 'All') {
+      list = list.filter(p => p.category === categoryFilter);
+    }
+    
+    if (sortBy === 'low-to-high') {
+      list.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'high-to-low') {
+      list.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'popular') {
+      list.sort((a, b) => b.rating - a.rating);
+    }
+    return list;
+  }, [products, categoryFilter, sortBy]);
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#1A1A1A] font-sans selection:bg-[#D4AF37] selection:text-white flex flex-col justify-between">
+      
+      {}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#EAE6DF] shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+          
+          {/* Brand Identity Panel */}
+          <button onClick={() => navigateTo('home')} className="flex items-center space-x-3 text-left focus:outline-none">
+            <div className="w-12 h-12 rounded-full border-2 border-[#D4AF37] flex items-center justify-center bg-[#FAF9F6] overflow-hidden">
+              <svg viewBox="0 0 100 100" className="w-8 h-8 text-[#D4AF37]">
+                <text x="32" y="65" fontFamily="Cinzel, Georgia, serif" fontSize="48" fontWeight="bold" fill="#D4AF37">T</text>
+                <path d="M 50,15 L 50,85 M 48,25 Q 56,50 64,25 Q 50,70 60,80" stroke="#D4AF37" strokeWidth="2" fill="none" />
+              </svg>
+            </div>
+            <div>
+              <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-neutral-900 block leading-tight">THAVIKA</span>
+              <span className="text-[10px] tracking-[0.3em] text-[#C5A880] block font-medium uppercase">STUDIO</span>
+            </div>
+          </button>
+
+          {/* Navigational Links */}
+          <nav className="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase">
+            <button 
+              onClick={() => navigateTo('home')} 
+              className={`transition-colors hover:text-[#D4AF37] py-2 ${view === 'home' ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]' : 'text-neutral-600'}`}>
+              Home
+            </button>
+            <button 
+              onClick={() => navigateTo('shop')} 
+              className={`transition-colors hover:text-[#D4AF37] py-2 ${view === 'shop' ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]' : 'text-neutral-600'}`}>
+              The Collections
+            </button>
+            <button 
+              onClick={() => navigateTo('about')} 
+              className={`transition-colors hover:text-[#D4AF37] py-2 ${view === 'about' ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]' : 'text-neutral-600'}`}>
+              Our Heritage
+            </button>
+            <button 
+              onClick={() => navigateTo('contact')} 
+              className={`transition-colors hover:text-[#D4AF37] py-2 ${view === 'contact' ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]' : 'text-neutral-600'}`}>
+              Salon & Atelier
+            </button>
+          </nav>
+
+          {/* Action Hub */}
+          <div className="flex items-center space-x-4">
+            <button 
+              onClick={() => navigateTo('admin')}
+              className={`p-2 rounded-full hover:bg-neutral-100 transition-colors relative ${view === 'admin' ? 'text-[#D4AF37]' : 'text-neutral-600'}`}
+              title="Admin Atelier Dashboard"
+            >
+              <Settings className="w-5 h-5" />
+            </button>
+            
+            <button 
+              onClick={() => setIsCartOpen(true)}
+              className="p-2 rounded-full hover:bg-neutral-100 transition-colors relative"
+            >
+              <ShoppingBag className="w-5 h-5 text-neutral-700" />
+              {cart.length > 0 && (
+                <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-[#D4AF37] rounded-full">
+                  {cart.reduce((s, i) => s + i.qty, 0)}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {}
+      <main className="flex-grow">
+        
+        {/* VIEW 1: LANDING PAGE */}
+        {view === 'home' && (
+          <div>
+            {/* Elegant Hero Carousel Frame */}
+            <section className="relative bg-[#1A1A1A] text-white py-24 sm:py-32 overflow-hidden">
+              <div className="absolute inset-0 opacity-40 mix-blend-overlay">
+                <img 
+                  src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80" 
+                  alt="High couture fashion" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              
+              <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div className="inline-flex items-center space-x-2 bg-black/40 border border-[#D4AF37]/50 px-4 py-1.5 rounded-full mb-6">
+                  <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-medium">DESIGNED FOR EVERYDAY ELEGANCE</span>
+                </div>
+                
+                <h1 className="font-serif text-5xl sm:text-7xl font-light tracking-wide mb-6">
+                  Pure Indian Cotton, <br />
+                  <span className="italic font-normal text-[#D4AF37]">Exquisite Tailoring</span>
+                </h1>
+                
+                <p className="max-w-2xl mx-auto text-neutral-300 text-lg sm:text-xl font-light leading-relaxed mb-10">
+                  Experience lightweight sophistication under the signature brand by Saloni Jain. Handcrafted pieces woven with ancient technique, finished for the contemporary sovereign.
+                </p>
+
+                <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                  <button 
+                    onClick={() => navigateTo('shop')}
+                    className="w-full sm:w-auto px-8 py-4 bg-[#D4AF37] hover:bg-[#C5A880] text-black font-semibold tracking-widest uppercase transition-all duration-300 transform hover:-translate-y-1 shadow-lg"
+                  >
+                    Explore The 11 Masterpieces
+                  </button>
+                  <button 
+                    onClick={() => navigateTo('about')}
+                    className="w-full sm:w-auto px-8 py-4 border border-white hover:border-[#D4AF37] hover:text-[#D4AF37] font-semibold tracking-widest uppercase transition-all duration-300"
+                  >
+                    The Heritage Story
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Quality Badging Row */}
+            <section className="bg-white py-12 border-b border-[#EAE6DF]">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div className="flex flex-col items-center">
+                  <Award className="w-8 h-8 text-[#D4AF37] mb-3" />
+                  <h3 className="font-serif text-lg font-semibold uppercase tracking-widest">100% Pure Organic Cotton</h3>
+                  <p className="text-xs text-neutral-500 mt-1">Sustainably sourced, highly breathable luxury yarn.</p>
+                </div>
+                <div className="flex flex-col items-center border-y md:border-y-0 md:border-x border-[#EAE6DF] py-6 md:py-0">
+                  <Globe className="w-8 h-8 text-[#D4AF37] mb-3" />
+                  <h3 className="font-serif text-lg font-semibold uppercase tracking-widest">Made In India</h3>
+                  <p className="text-xs text-neutral-500 mt-1">Honoring regional Indian weaver guilds and heritage blocks.</p>
+                </div>
+                <div className="flex flex-col items-center">
+                  <Sparkles className="w-8 h-8 text-[#D4AF37] mb-3" />
+                  <h3 className="font-serif text-lg font-semibold uppercase tracking-widest">Sartorial Precision</h3>
+                  <p className="text-xs text-neutral-500 mt-1">Impeccably sized across premium fits (32 to 38).</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Logo Display Block */}
+            <section className="py-20 bg-[#FAF9F6]">
+              <div className="max-w-4xl mx-auto px-4 text-center">
+                <span className="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-bold block mb-4">Official Emblem</span>
+                <div className="bg-white p-8 sm:p-12 rounded-2xl shadow-sm border border-[#EAE6DF] flex flex-col items-center">
+                  <p className="text-sm text-neutral-400 italic mb-6">Authentic Crest of House Thavika</p>
+                  <img 
+                    src="WhatsApp Image 2026-06-21 at 13.18.04.jpeg" 
+                    alt="Thavika Studio Official Logo" 
+                    className="max-h-72 object-contain rounded-lg hover:scale-105 transition-transform duration-500"
+                  />
+                  <p className="mt-6 text-sm text-neutral-600 font-light leading-relaxed max-w-lg">
+                    Every delicate stitch and golden needle depicted reflects our signature philosophy: luxury cotton elements designed to drape you in everlasting comfort.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Showcase Grid (3 Signature Pieces preview) */}
+            <section className="py-24 bg-white">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between items-end mb-12">
+                  <div>
+                    <span className="text-[#D4AF37] text-sm uppercase tracking-widest font-bold">In the Spotlight</span>
+                    <h2 className="font-serif text-4xl font-normal mt-1">The Curator's Favourites</h2>
+                  </div>
+                  <button 
+                    onClick={() => navigateTo('shop')}
+                    className="hidden sm:flex items-center space-x-2 text-sm uppercase tracking-widest text-[#D4AF37] hover:text-[#C5A880] transition-colors font-semibold"
+                  >
+                    <span>View All Collections</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {products.slice(0, 3).map(prod => (
+                    <div key={prod.id} className="group relative flex flex-col justify-between bg-[#FAF9F6] border border-[#EAE6DF] rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                      <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+                        {prod.badge && (
+                          <span className="absolute top-4 left-4 z-10 bg-black/90 text-[#D4AF37] text-[10px] tracking-widest uppercase px-3 py-1 font-semibold rounded-full border border-[#D4AF37]/40">
+                            {prod.badge}
+                          </span>
+                        )}
+                        <img 
+                          src={prod.image} 
+                          alt={prod.name} 
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <button 
+                            onClick={() => {
+                              setSelectedProduct(prod);
+                              setSelectedSize('');
+                              navigateTo('product-detail');
+                            }}
+                            className="bg-white text-black px-6 py-3 uppercase tracking-widest text-xs font-semibold hover:bg-[#D4AF37] hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0"
+                          >
+                            Acquire Details
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="p-6">
+                        <span className="text-xs text-neutral-400 uppercase tracking-widest">{prod.category}</span>
+                        <h3 className="font-serif text-lg font-medium text-neutral-900 mt-1 mb-2 group-hover:text-[#D4AF37] transition-colors">
+                          {prod.name}
+                        </h3>
+                        <p className="text-[#D4AF37] font-semibold text-base">₹{prod.price.toLocaleString('en-IN')}</p>
+                        
+                        <div className="flex gap-1.5 mt-4">
+                          {prod.sizes.map(size => (
+                            <span key={size} className="text-[10px] px-2 py-0.5 border border-neutral-300 rounded text-neutral-600 font-medium">
+                              {size}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* VIEW 2: THE SHOP (COLLECTIONS) */}
+        {view === 'shop' && (
+          <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-bold block mb-2">Exquisite Handlooms</span>
+              <h1 className="font-serif text-4xl sm:text-5xl font-light mb-4">Complete Signature Catalog</h1>
+              <p className="text-sm text-neutral-500 font-light leading-relaxed">
+                Browse our premium roster of cotton classics, tailored precisely across standard sizing frameworks. Made in India with master artisan hands.
+              </p>
+            </div>
+
+            {/* Filter & Sort Bar */}
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between border-y border-[#EAE6DF] py-6 mb-12 gap-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs uppercase tracking-widest font-bold text-neutral-400 flex items-center gap-1.5 mr-2">
+                  <Filter className="w-3.5 h-3.5" /> Filter by:
+                </span>
+                {['All', 'Ethnic Wear', 'Fusion Wear', 'Contemporary'].map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setCategoryFilter(cat)}
+                    className={`px-4 py-2 text-xs uppercase tracking-widest rounded-full transition-all border ${
+                      categoryFilter === cat 
+                        ? 'bg-[#D4AF37] border-[#D4AF37] text-white' 
+                        : 'bg-white hover:bg-[#FAF9F6] border-neutral-300 text-neutral-700'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="text-xs uppercase tracking-widest font-bold text-neutral-400">Sort:</span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="bg-white border border-neutral-300 rounded-md px-4 py-2 text-xs tracking-wider uppercase font-medium focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                >
+                  <option value="featured">Featured Artisanal</option>
+                  <option value="low-to-high">Price: Low to High</option>
+                  <option value="high-to-low">Price: High to Low</option>
+                  <option value="popular">Customer Favorites</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Dynamic Product Grid */}
+            {filteredProducts.length === 0 ? (
+              <div className="text-center py-20 bg-white rounded-xl border border-dashed border-[#EAE6DF]">
+                <p className="text-neutral-500 font-light mb-4">No designer garments found matching this criteria.</p>
+                <button 
+                  onClick={() => { setCategoryFilter('All'); setSortBy('featured'); }}
+                  className="px-6 py-2 bg-black text-[#D4AF37] text-xs uppercase tracking-widest font-semibold"
+                >
+                  Clear Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {filteredProducts.map(prod => (
+                  <div 
+                    key={prod.id} 
+                    className="group bg-white border border-[#EAE6DF] hover:border-[#D4AF37]/50 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div className="relative aspect-[3/4] bg-neutral-100 overflow-hidden">
+                      {prod.badge && (
+                        <span className="absolute top-4 left-4 z-10 bg-black/90 text-[#D4AF37] text-[10px] tracking-widest uppercase px-3 py-1 font-semibold rounded-full border border-[#D4AF37]/30">
+                          {prod.badge}
+                        </span>
+                      )}
+                      <img 
+                        src={prod.image} 
+                        alt={prod.name} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
+                        <button 
+                          onClick={() => {
+                            setSelectedProduct(prod);
+                            setSelectedSize('');
+                            navigateTo('product-detail');
+                          }}
+                          className="bg-white text-black px-5 py-3 text-xs uppercase tracking-widest font-bold hover:bg-[#D4AF37] hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0"
+                        >
+                          View Details
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="p-5 flex-grow flex flex-col justify-between">
+                      <div>
+                        <span className="text-[10px] text-neutral-400 uppercase tracking-widest block mb-1">{prod.category}</span>
+                        <h3 className="font-serif text-base font-semibold text-neutral-900 line-clamp-2 hover:text-[#D4AF37] transition-colors cursor-pointer mb-2"
+                            onClick={() => {
+                              setSelectedProduct(prod);
+                              setSelectedSize('');
+                              navigateTo('product-detail');
+                            }}>
+                          {prod.name}
+                        </h3>
+                      </div>
+                      <div>
+                        <div className="flex justify-between items-center mt-3">
+                          <span className="text-[#D4AF37] font-bold text-base">₹{prod.price.toLocaleString('en-IN')}</span>
+                          <span className="text-xs text-neutral-400">{prod.rating} ★ ({prod.reviews} reviews)</span>
+                        </div>
+                        <div className="flex gap-1.5 mt-3 flex-wrap">
+                          {prod.sizes.map(size => (
+                            <span key={size} className="text-[9px] px-1.5 py-0.5 bg-[#FAF9F6] border border-neutral-200 rounded text-neutral-600 font-medium">
+                              {size}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* VIEW 3: PRODUCT DETAIL PANEL */}
+        {view === 'product-detail' && selectedProduct && (
+          <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <button 
+              onClick={() => navigateTo('shop')}
+              className="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-neutral-500 hover:text-black mb-8 transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Back to Master Collection</span>
+            </button>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+              
+              {/* Product Gallery View */}
+              <div className="space-y-4">
+                <div className="aspect-[4/5] bg-neutral-100 rounded-2xl overflow-hidden border border-[#EAE6DF]">
+                  <img 
+                    src={selectedProduct.image} 
+                    alt={selectedProduct.name} 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="aspect-square bg-neutral-100 rounded-lg overflow-hidden border border-neutral-200">
+                    <img src={selectedProduct.image} alt="Detail" className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" />
+                  </div>
+                  <div className="aspect-square bg-neutral-200 rounded-lg overflow-hidden flex items-center justify-center p-4 text-center border border-neutral-200">
+                    <span className="text-[10px] uppercase text-neutral-500 tracking-wider">Premium Soft Cotton Weave</span>
+                  </div>
+                  <div className="aspect-square bg-[#FAF9F6] rounded-lg overflow-hidden flex flex-col items-center justify-center p-3 text-center border border-neutral-200">
+                    <Award className="w-5 h-5 text-[#D4AF37] mb-1" />
+                    <span className="text-[10px] uppercase text-[#D4AF37] font-semibold tracking-wider">Made In India</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Product Info Column */}
+              <div className="flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center space-x-3 mb-2">
+                    <span className="bg-[#D4AF37]/10 text-[#D4AF37] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-[#D4AF37]/20">
+                      {selectedProduct.category}
+                    </span>
+                    {selectedProduct.stock <= 5 && (
+                      <span className="text-red-500 text-xs font-semibold uppercase tracking-wider">
+                        Running Low ({selectedProduct.stock} left)
+                      </span>
+                    )}
+                  </div>
+
+                  <h1 className="font-serif text-3xl sm:text-4xl font-normal text-neutral-900 mb-4">
+                    {selectedProduct.name}
+                  </h1>
+
+                  <div className="flex items-center space-x-4 mb-6">
+                    <span className="text-2xl font-semibold text-[#D4AF37]">₹{selectedProduct.price.toLocaleString('en-IN')}</span>
+                    <span className="text-neutral-300">|</span>
+                    <span className="text-sm text-neutral-500 font-medium">{selectedProduct.rating} ★ ({selectedProduct.reviews} Verified Customers)</span>
+                  </div>
+
+                  <p className="text-neutral-600 font-light leading-relaxed mb-6">
+                    {selectedProduct.description}
+                  </p>
+
+                  <div className="border-t border-[#EAE6DF] pt-6 mb-6">
+                    <h3 className="text-xs uppercase tracking-widest font-bold text-neutral-700 mb-3">Tailored Sizing Guides:</h3>
+                    <div className="flex flex-wrap gap-3">
+                      {selectedProduct.sizes.map(size => (
+                        <button
+                          key={size}
+                          onClick={() => setSelectedSize(size)}
+                          className={`px-5 py-3 rounded-md text-xs font-semibold transition-all border ${
+                            selectedSize === size
+                              ? 'bg-black border-black text-white ring-2 ring-black ring-offset-2'
+                              : 'bg-white border-neutral-300 text-neutral-700 hover:border-[#D4AF37]'
+                          }`}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 mb-8">
+                    <div className="flex items-center space-x-2 text-xs text-neutral-600">
+                      <span className="font-bold text-[#D4AF37]">Fabrication:</span>
+                      <span>100% Organic Cotton. Non-synthetic, certified breathable luxury.</span>
+                    </div>
+                    <div className="flex items-center space-x-2 text-xs text-neutral-600">
+                      <span className="font-bold text-[#D4AF37]">Care Instructions:</span>
+                      <span>Dry clean recommended or slow cold gentle wash. Do not bleach.</span>
+                    </div>
+                    <div className="flex items-center space-x-2 text-xs text-neutral-600">
+                      <span className="font-bold text-[#D4AF37]">Atelier Origin:</span>
+                      <span>Made in Hyderabad boutique workshops under Saloni Jain.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <button
+                    onClick={() => addToCart(selectedProduct, selectedSize)}
+                    className="w-full bg-[#D4AF37] hover:bg-[#C5A880] text-black font-semibold py-4 uppercase tracking-widest transition-all duration-300 shadow-md flex items-center justify-center space-x-3"
+                  >
+                    <ShoppingBag className="w-5 h-5" />
+                    <span>Acquire To Luxury Bag</span>
+                  </button>
+                  <p className="text-center text-[11px] text-neutral-400">
+                    Complimentary contactless courier shipping across India with boutique gift wrap.
+                  </p>
+                </div>
+
+                {/* Craftsmanship Section */}
+                <div className="bg-[#FAF9F6] p-4 rounded-xl border border-[#EAE6DF] mt-8 flex items-start space-x-4">
+                  <div className="p-2 bg-white rounded-lg shadow-xs text-[#D4AF37]">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-800">The Thavika Studio Quality Guarantee</h4>
+                    <p className="text-[11px] text-neutral-500 mt-0.5">
+                      Each dress piece from this signature catalog undergoes visual evaluation by Saloni Jain to guarantee high-grade sewing precision and drape quality before dispatch.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* VIEW 4: HERITAGE & STORY */}
+        {view === 'about' && (
+          <section className="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <span className="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-bold block mb-2">Since Inception</span>
+              <h1 className="font-serif text-4xl sm:text-5xl font-light mb-6">Designed for Everyday Elegance</h1>
+              <div className="w-24 h-[1px] bg-[#D4AF37] mx-auto"></div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+              <div>
+                <img 
+                  src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80" 
+                  alt="Fine weaving" 
+                  className="rounded-2xl shadow-lg border border-[#EAE6DF]"
+                />
+              </div>
+              <div className="space-y-6">
+                <h3 className="font-serif text-2xl font-normal text-neutral-900">The Pure Cotton Philosophy</h3>
+                <p className="text-neutral-600 text-sm font-light leading-relaxed">
+                  Founded by curator **Saloni Jain**, Thavika Studio was established to create high-concept everyday wear that honors natural cotton fibers. Guided by authentic Indian block techniques and delicate golden zari stitchwork, our collections are luxurious yet profoundly functional.
+                </p>
+                <p className="text-neutral-600 text-sm font-light leading-relaxed">
+                  We maintain zero inventory waste, working meticulously with local loom operators in South India and Telangana. Handcrafting each silhouette guarantees that your dress is unique, breathable, and beautifully durable.
+                </p>
+                <div className="border-l-4 border-[#D4AF37] pl-4 italic text-sm text-neutral-500">
+                  "Clothing shouldn't restrict you; it should empower you to glide smoothly through your day. Our organic cotton structures offer luxury drape with unparalleled ease." <br />
+                  <span className="font-serif text-xs font-bold text-neutral-800 not-italic block mt-2">— Saloni Jain, Creative Lead</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Atelier details */}
+            <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#EAE6DF] shadow-sm">
+              <h3 className="font-serif text-2xl text-center text-neutral-900 mb-8">Our Signature Specifications</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div className="p-4 border-r border-[#EAE6DF] last:border-0">
+                  <span className="font-serif text-4xl font-light text-[#D4AF37] block">100%</span>
+                  <span className="text-xs uppercase tracking-wider text-neutral-500 font-semibold block mt-1">Premium Cotton</span>
+                </div>
+                <div className="p-4 border-r border-[#EAE6DF] last:border-0">
+                  <span className="font-serif text-4xl font-light text-[#D4AF37] block">11</span>
+                  <span className="text-xs uppercase tracking-wider text-neutral-500 font-semibold block mt-1">Curated Designs</span>
+                </div>
+                <div className="p-4 border-r border-[#EAE6DF] last:border-0">
+                  <span className="font-serif text-4xl font-light text-[#D4AF37] block">32-38</span>
+                  <span className="text-xs uppercase tracking-wider text-neutral-500 font-semibold block mt-1">Comfort Fits (S-XL)</span>
+                </div>
+                <div className="p-4 last:border-0">
+                  <span className="font-serif text-4xl font-light text-[#D4AF37] block">100%</span>
+                  <span className="text-xs uppercase tracking-wider text-neutral-500 font-semibold block mt-1">Indian Artisanship</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* VIEW 5: SALON & ATELIER (CONTACT) */}
+        {view === 'contact' && (
+          <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="text-xs uppercase tracking-[0.3em] text-[#C5A880] font-bold block mb-2">Connect With Us</span>
+              <h1 className="font-serif text-4xl sm:text-5xl font-light mb-4">The Atelier Studio Salon</h1>
+              <p className="text-sm text-neutral-500 font-light">
+                Schedule personal draping consultations or reach out for customized boutique orders.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              
+              {/* Contact Card Details */}
+              <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#EAE6DF] shadow-sm flex flex-col justify-between">
+                <div>
+                  <h3 className="font-serif text-2xl text-neutral-900 mb-6">Contact & Studio Address</h3>
+                  
+                  <div className="space-y-6">
+                    <div className="flex items-start space-x-4">
+                      <MapPin className="w-6 h-6 text-[#D4AF37] flex-shrink-0 mt-1" />
+                      <div>
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">Main Studio Salon</h4>
+                        <p className="text-sm text-neutral-700 font-medium leading-relaxed mt-1">
+                          16-11-16 Paras Villa, 3rd Floor,<br />
+                          Opposite Nishangi Global School,<br />
+                          Behind Moosrambag RTO,<br />
+                          Malakpet, Hyderabad 500036
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4">
+                      <Phone className="w-6 h-6 text-[#D4AF37] flex-shrink-0 mt-1" />
+                      <div>
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">Client Service Concierge</h4>
+                        <p className="text-sm text-neutral-700 font-bold mt-1">
+                          +91 8955788502
+                        </p>
+                        <p className="text-xs text-neutral-500 mt-0.5">Curator Lead: Saloni Jain</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4">
+                      <Award className="w-6 h-6 text-[#D4AF37] flex-shrink-0 mt-1" />
+                      <div>
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">Corporate Guarantee</h4>
+                        <p className="text-sm text-neutral-700 leading-relaxed mt-1">
+                          100% Pure Premium Cotton fabrication. Sourced and meticulously manufactured natively within India.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t border-[#EAE6DF] pt-8 mt-8">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2">Opening Hours</h4>
+                  <p className="text-xs text-neutral-700">Monday - Saturday: 11:00 AM to 08:00 PM (By Appointment Only)</p>
+                  <p className="text-xs text-neutral-500 mt-1">Sunday: Reserved for private bridal/couture viewings</p>
+                </div>
+
+              </div>
+
+              {/* Inquiry Form */}
+              <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#EAE6DF] shadow-sm">
+                <h3 className="font-serif text-2xl text-neutral-900 mb-6">Direct Inquiries</h3>
+                <form onSubmit={(e) => { e.preventDefault(); alert("Inquiry successfully transmitted! We will reach out shortly."); }} className="space-y-4">
+                  <div>
+                    <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Full Name</label>
+                    <input type="text" required className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37]" placeholder="e.g. Diya Rao" />
+                  </div>
+                  <div>
+                    <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Mobile Contact</label>
+                    <input type="tel" required className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37]" placeholder="e.g. 9876543210" />
+                  </div>
+                  <div>
+                    <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Message Details</label>
+                    <textarea rows="4" required className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37]" placeholder="Specify sizes, customization queries, or visit schedule request..."></textarea>
+                  </div>
+                  <button type="submit" className="w-full bg-black text-[#D4AF37] font-semibold py-3.5 uppercase tracking-widest text-xs hover:bg-[#D4AF37] hover:text-black transition-colors">
+                    Send Inquiry
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </section>
+        )}
+
+        {/* VIEW 6: THE ADMIN CONCIERGE & ANALYTICS */}
+        {view === 'admin' && (
+          <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            {/* LOGIN LOCK VIEW */}
+            {!isAdminLoggedIn ? (
+              <div className="max-w-md mx-auto bg-white rounded-2xl shadow-xl border border-[#EAE6DF] p-8 sm:p-12 text-center my-12">
+                <div className="w-16 h-16 rounded-full bg-[#FAF9F6] border-2 border-[#D4AF37] flex items-center justify-center mx-auto mb-6 text-[#D4AF37]">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <h2 className="font-serif text-2xl font-normal text-neutral-900 mb-2">Thavika Atelier Lock</h2>
+                <p className="text-xs text-neutral-500 mb-6 uppercase tracking-wider">Access for Authorized Personnel Only</p>
+                
+                <form onSubmit={handleAdminLogin} className="space-y-4 text-left">
+                  <div>
+                    <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Enter Master Password</label>
+                    <input 
+                      type="password" 
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value)}
+                      placeholder="Enter administrator key" 
+                      className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                    />
+                  </div>
+                  {adminError && <p className="text-red-500 text-xs font-semibold">{adminError}</p>}
+                  <button type="submit" className="w-full bg-black text-[#D4AF37] font-semibold py-3 uppercase tracking-widest text-xs hover:bg-[#D4AF37] hover:text-black transition-all">
+                    Verify Dashboard Access
+                  </button>
+                  <p className="text-[10px] text-neutral-400 text-center mt-2">Hint: Default requested password applies</p>
+                </form>
+              </div>
+            ) : (
+              
+              /* ADMIN SECURE AREA */
+              <div>
+                
+                {/* Admin Header Hub */}
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between border-b border-[#EAE6DF] pb-6 mb-8 gap-4">
+                  <div>
+                    <div className="flex items-center space-x-2">
+                      <span className="h-2.5 w-2.5 rounded-full bg-green-500 animate-pulse"></span>
+                      <span className="text-xs uppercase tracking-widest text-neutral-500 font-semibold">Live Atelier Connection</span>
+                    </div>
+                    <h1 className="font-serif text-3xl font-semibold text-neutral-900 mt-1">Management Hub & Analytics</h1>
+                  </div>
+
+                  <div className="flex items-center space-x-4">
+                    <button 
+                      onClick={() => {
+                        const demoOrder = {
+                          id: `TS-${Math.floor(1000 + Math.random() * 9000)}`,
+                          name: "Ritika Sen (Simulated Live)",
+                          phone: "9102938475",
+                          address: "Lotus Greens Suite 12, Gachibowli, Hyderabad",
+                          items: [{ name: "The Ivory Blossom Anarkali", size: "34 (M)", price: 4899, qty: 1 }],
+                          total: 4899,
+                          status: "Processing",
+                          date: new Date().toISOString().split('T')[0]
+                        };
+                        setOrders([demoOrder, ...orders]);
+                      }}
+                      className="bg-[#FAF9F6] hover:bg-neutral-100 text-xs uppercase tracking-wider border border-[#EAE6DF] py-2.5 px-4 font-semibold text-neutral-700"
+                    >
+                      Trigger Test Order
+                    </button>
+                    <button 
+                      onClick={handleAdminLogout}
+                      className="bg-black hover:bg-red-800 text-white text-xs uppercase tracking-widest py-2.5 px-4 font-semibold"
+                    >
+                      Disconnect Portal
+                    </button>
+                  </div>
+                </div>
+
+                {/* KPI Cards Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                  <div className="bg-white p-6 rounded-xl shadow-xs border border-[#EAE6DF] flex items-center space-x-4">
+                    <div className="p-3.5 bg-green-50 rounded-lg text-green-600">
+                      <DollarSign className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Total Revenue (INR)</span>
+                      <h3 className="text-2xl font-serif font-bold text-neutral-900 mt-1">₹{totalRevenue.toLocaleString('en-IN')}</h3>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-xl shadow-xs border border-[#EAE6DF] flex items-center space-x-4">
+                    <div className="p-3.5 bg-blue-50 rounded-lg text-blue-600">
+                      <Package className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Total Orders placed</span>
+                      <h3 className="text-2xl font-serif font-bold text-neutral-900 mt-1">{salesCompletedCount} Sales</h3>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-xl shadow-xs border border-[#EAE6DF] flex items-center space-x-4">
+                    <div className="p-3.5 bg-[#FAF9F6] rounded-lg text-[#D4AF37]">
+                      <TrendingUp className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Active Studio Visitors</span>
+                      <h3 className="text-2xl font-serif font-bold text-neutral-900 mt-1">{activeVisitorsToday}</h3>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-xl shadow-xs border border-[#EAE6DF] flex items-center space-x-4">
+                    <div className="p-3.5 bg-purple-50 rounded-lg text-purple-600">
+                      <BarChart2 className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Conversion Multiplier</span>
+                      <h3 className="text-2xl font-serif font-bold text-neutral-900 mt-1">3.4%</h3>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sub-Navigation Tabs */}
+                <div className="flex space-x-4 border-b border-[#EAE6DF] mb-8">
+                  {['analytics', 'orders', 'inventory'].map(tab => (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveAdminTab(tab)}
+                      className={`py-3 px-6 text-xs uppercase tracking-widest font-bold border-b-2 transition-all ${
+                        activeAdminTab === tab 
+                          ? 'border-[#D4AF37] text-[#D4AF37]' 
+                          : 'border-transparent text-neutral-500 hover:text-black'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+
+                {/* TAB 1: DETAILED DYNAMIC ANALYTICS */}
+                {activeAdminTab === 'analytics' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    {/* Visitor Flow Graph Panel */}
+                    <div className="bg-white p-6 rounded-xl border border-[#EAE6DF] lg:col-span-2">
+                      <h3 className="font-serif text-lg font-semibold text-neutral-900 mb-1">Weekly Atelier Visitor & Revenue Trends</h3>
+                      <p className="text-xs text-neutral-400 mb-6">Visual tracking of active browser interactions</p>
+                      
+                      {/* Responsive SVG Graph */}
+                      <div className="w-full h-64 flex items-end justify-between px-4 pt-4 border-b border-l border-neutral-200">
+                        {INITIAL_VISITORS.map((v, idx) => {
+                          const maxVis = Math.max(...INITIAL_VISITORS.map(o => o.visitors));
+                          const heightPct = (v.visitors / maxVis) * 85; // 85% max visual scale
+                          return (
+                            <div key={idx} className="flex flex-col items-center w-full group relative">
+                              {/* Hover Value Popover */}
+                              <div className="absolute -top-12 opacity-0 group-hover:opacity-100 bg-black text-[#D4AF37] text-[10px] px-2.5 py-1 rounded transition-opacity whitespace-nowrap z-10 pointer-events-none">
+                                {v.visitors} Vis | ₹{v.sales.toLocaleString('en-IN')}
+                              </div>
+                              
+                              {/* Visitor Pillar */}
+                              <div 
+                                style={{ height: `${heightPct}%` }}
+                                className="w-8 sm:w-12 bg-[#FAF9F6] border-t-2 border-[#D4AF37] rounded-t hover:bg-[#D4AF37]/20 transition-all cursor-pointer flex flex-col justify-end items-center"
+                              >
+                                <span className="text-[9px] text-neutral-400 font-semibold mb-1 group-hover:text-black">{v.visitors}</span>
+                              </div>
+                              <span className="text-[10px] font-bold text-neutral-600 mt-2">{v.day}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="flex justify-end space-x-4 mt-4">
+                        <div className="flex items-center space-x-1.5">
+                          <span className="w-3 h-3 bg-[#FAF9F6] border border-[#D4AF37] rounded"></span>
+                          <span className="text-[11px] text-neutral-500">Drapes Searched</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Regional & Style metrics */}
+                    <div className="bg-white p-6 rounded-xl border border-[#EAE6DF] space-y-6">
+                      <h3 className="font-serif text-lg font-semibold text-neutral-900">Demographic Intel</h3>
+                      
+                      <div>
+                        <h4 className="text-xs uppercase tracking-wider text-neutral-400 font-semibold mb-2">Popular Size In Demand</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-xs font-medium">
+                            <span>34 (M) - Standard</span>
+                            <span>42% of total</span>
+                          </div>
+                          <div className="w-full bg-neutral-100 h-2 rounded-full overflow-hidden">
+                            <div className="bg-[#D4AF37] h-full" style={{ width: '42%' }}></div>
+                          </div>
+                        </div>
+                        <div className="space-y-2 mt-3">
+                          <div className="flex justify-between text-xs font-medium">
+                            <span>36 (L) - Comfort</span>
+                            <span>28% of total</span>
+                          </div>
+                          <div className="w-full bg-neutral-100 h-2 rounded-full overflow-hidden">
+                            <div className="bg-[#D4AF37] h-full" style={{ width: '28%' }}></div>
+                          </div>
+                        </div>
+                        <div className="space-y-2 mt-3">
+                          <div className="flex justify-between text-xs font-medium">
+                            <span>32 (S) & 38 (XL)</span>
+                            <span>30% of total</span>
+                          </div>
+                          <div className="w-full bg-neutral-100 h-2 rounded-full overflow-hidden">
+                            <div className="bg-[#D4AF37] h-full" style={{ width: '30%' }}></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-neutral-100 pt-4">
+                        <h4 className="text-xs uppercase tracking-wider text-neutral-400 font-semibold mb-2">Regional Interest</h4>
+                        <p className="text-xs font-semibold text-neutral-700">Hyderabad Metro (84% of orders)</p>
+                        <p className="text-[11px] text-neutral-400 mt-0.5">Primary delivery zones: Banjara Hills, Jubilee Hills, Gachibowli, Malakpet.</p>
+                      </div>
+
+                    </div>
+
+                  </div>
+                )}
+
+                {/* TAB 2: SECURE ORDERS DIRECTORY */}
+                {activeAdminTab === 'orders' && (
+                  <div className="bg-white rounded-xl border border-[#EAE6DF] overflow-hidden">
+                    <div className="p-6 border-b border-neutral-100">
+                      <h3 className="font-serif text-lg font-semibold text-neutral-900">Store Order Directives</h3>
+                      <p className="text-xs text-neutral-400 mt-0.5">Live shipping state logs and status update tools.</p>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                          <tr className="bg-[#FAF9F6] border-b border-[#EAE6DF] text-neutral-500 uppercase tracking-wider text-[11px] font-bold">
+                            <th className="py-4 px-6">ID & Date</th>
+                            <th className="py-4 px-6">Client Info</th>
+                            <th className="py-4 px-6">Garments Placed</th>
+                            <th className="py-4 px-6">Sum Total</th>
+                            <th className="py-4 px-6">Status Log</th>
+                            <th className="py-4 px-6 text-right">Direct Directives</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-neutral-100">
+                          {orders.map(ord => (
+                            <tr key={ord.id} className="hover:bg-neutral-50/50">
+                              <td className="py-4 px-6 font-semibold">
+                                <span className="text-neutral-900 block">{ord.id}</span>
+                                <span className="text-[10px] text-neutral-400 font-normal">{ord.date}</span>
+                              </td>
+                              <td className="py-4 px-6">
+                                <span className="font-bold text-neutral-800 block">{ord.name}</span>
+                                <span className="text-[11px] text-neutral-500 block">{ord.phone}</span>
+                                <span className="text-[10px] text-neutral-400 block max-w-xs truncate">{ord.address}</span>
+                              </td>
+                              <td className="py-4 px-6">
+                                {ord.items.map((it, i) => (
+                                  <div key={i} className="text-[11px] text-neutral-600">
+                                    • {it.name} <span className="font-bold">({it.size})</span> x {it.qty}
+                                  </div>
+                                ))}
+                              </td>
+                              <td className="py-4 px-6 font-bold text-[#D4AF37]">
+                                ₹{ord.total.toLocaleString('en-IN')}
+                              </td>
+                              <td className="py-4 px-6">
+                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                  ord.status === 'Delivered' ? 'bg-green-100 text-green-800' :
+                                  ord.status === 'Shipped' ? 'bg-blue-100 text-blue-800' :
+                                  ord.status === 'Cancelled' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
+                                }`}>
+                                  {ord.status}
+                                </span>
+                              </td>
+                              <td className="py-4 px-6 text-right space-x-1 whitespace-nowrap">
+                                <button 
+                                  onClick={() => {
+                                    setOrders(orders.map(o => o.id === ord.id ? { ...o, status: 'Shipped' } : o));
+                                  }}
+                                  className="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[10px] uppercase font-bold rounded"
+                                >
+                                  Ship
+                                </button>
+                                <button 
+                                  onClick={() => {
+                                    setOrders(orders.map(o => o.id === ord.id ? { ...o, status: 'Delivered' } : o));
+                                  }}
+                                  className="px-2 py-1 bg-green-50 hover:bg-green-100 text-green-700 text-[10px] uppercase font-bold rounded"
+                                >
+                                  Deliver
+                                </button>
+                                <button 
+                                  onClick={() => {
+                                    setOrders(orders.map(o => o.id === ord.id ? { ...o, status: 'Cancelled' } : o));
+                                  }}
+                                  className="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 text-[10px] uppercase font-bold rounded"
+                                >
+                                  Cancel
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 3: INVENTORY CONTROLLER */}
+                {activeAdminTab === 'inventory' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    {/* Add/Edit Product Form Panel */}
+                    <div className="bg-white p-6 rounded-xl border border-[#EAE6DF]">
+                      <h3 className="font-serif text-lg font-semibold text-neutral-900 mb-6">
+                        {editingProduct ? `Refining ${editingProduct.name}` : "Launch New Design Product"}
+                      </h3>
+
+                      <form onSubmit={handleProductSubmit} className="space-y-4">
+                        <div>
+                          <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Design Title</label>
+                          <input 
+                            type="text" 
+                            required
+                            value={productForm.name}
+                            onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
+                            className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]" 
+                            placeholder="e.g. Shalimar Gold tunic"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Category</label>
+                            <select 
+                              value={productForm.category}
+                              onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
+                              className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]"
+                            >
+                              <option value="Ethnic Wear">Ethnic Wear</option>
+                              <option value="Fusion Wear">Fusion Wear</option>
+                              <option value="Contemporary">Contemporary</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Price (₹)</label>
+                            <input 
+                              type="number" 
+                              required
+                              value={productForm.price}
+                              onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
+                              className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]" 
+                              placeholder="3200"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Interactive Custom Image URL</label>
+                          <input 
+                            type="text" 
+                            value={productForm.image}
+                            onChange={(e) => setProductForm({ ...productForm, image: e.target.value })}
+                            className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]" 
+                            placeholder="https://images.unsplash.com/..."
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Badge Stamp</label>
+                            <input 
+                              type="text" 
+                              value={productForm.badge}
+                              onChange={(e) => setProductForm({ ...productForm, badge: e.target.value })}
+                              className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]" 
+                              placeholder="New Arrival"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Stock Count</label>
+                            <input 
+                              type="number" 
+                              required
+                              value={productForm.stock}
+                              onChange={(e) => setProductForm({ ...productForm, stock: e.target.value })}
+                              className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs" 
+                              placeholder="12"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Tailored Size Frameworks</label>
+                          <input 
+                            type="text" 
+                            required
+                            value={productForm.sizes}
+                            onChange={(e) => setProductForm({ ...productForm, sizes: e.target.value })}
+                            className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs" 
+                            placeholder="32 (S), 34 (M), 36 (L), 38 (XL)"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Atelier Description</label>
+                          <textarea 
+                            rows="2" 
+                            required
+                            value={productForm.description}
+                            onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
+                            className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]" 
+                            placeholder="Summary for shop directory cards"
+                          ></textarea>
+                        </div>
+
+                        <div>
+                          <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Fabric details & Care Spec</label>
+                          <textarea 
+                            rows="2" 
+                            required
+                            value={productForm.details}
+                            onChange={(e) => setProductForm({ ...productForm, details: e.target.value })}
+                            className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#D4AF37]" 
+                            placeholder="100% Pure Organic cotton details"
+                          ></textarea>
+                        </div>
+
+                        <div className="flex space-x-2 pt-2">
+                          {editingProduct && (
+                            <button 
+                              type="button" 
+                              onClick={() => {
+                                setEditingProduct(null);
+                                setProductForm({
+                                  name: '', category: 'Ethnic Wear', price: '', description: '', details: '', image: '', badge: '', sizes: '32 (S), 34 (M), 36 (L), 38 (XL)', stock: ''
+                                });
+                              }}
+                              className="w-1/2 bg-neutral-200 hover:bg-neutral-300 text-neutral-800 text-xs font-bold py-3 uppercase tracking-wider rounded-md"
+                            >
+                              Cancel Edit
+                            </button>
+                          )}
+                          <button 
+                            type="submit" 
+                            className={`bg-black text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black font-bold py-3 uppercase tracking-widest text-xs rounded-md transition-colors ${editingProduct ? 'w-1/2' : 'w-full'}`}
+                          >
+                            {editingProduct ? "Apply Fixes" : "Commit New Product"}
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+
+                    {/* Storefront Products Management List */}
+                    <div className="bg-white p-6 rounded-xl border border-[#EAE6DF] lg:col-span-2">
+                      <div className="flex justify-between items-center mb-6">
+                        <h3 className="font-serif text-lg font-semibold text-neutral-900">Current Design Inventory</h3>
+                        <span className="text-xs bg-neutral-100 px-3 py-1 rounded-full text-neutral-600 font-bold uppercase">{products.length} Designs Total</span>
+                      </div>
+
+                      <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                        {products.map(prod => (
+                          <div key={prod.id} className="flex items-center justify-between p-4 bg-[#FAF9F6] rounded-xl border border-neutral-200 hover:border-[#D4AF37]/40 transition-all">
+                            <div className="flex items-center space-x-4">
+                              <img src={prod.image} alt={prod.name} className="w-12 h-16 object-cover rounded-md border border-neutral-200" />
+                              <div>
+                                <h4 className="text-sm font-serif font-bold text-neutral-900 line-clamp-1">{prod.name}</h4>
+                                <div className="flex space-x-2 text-[11px] text-neutral-500 mt-1">
+                                  <span className="text-neutral-900 font-semibold">₹{prod.price}</span>
+                                  <span>|</span>
+                                  <span>Sizes: {prod.sizes.join(', ')}</span>
+                                  <span>|</span>
+                                  <span>Stock: {prod.stock}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="flex space-x-2">
+                              <button 
+                                onClick={() => startEditProduct(prod)}
+                                className="p-2 bg-white hover:bg-[#D4AF37]/10 text-neutral-700 hover:text-[#D4AF37] rounded border border-neutral-200 transition-colors"
+                                title="Edit Spec"
+                              >
+                                <Sparkles className="w-3.5 h-3.5" />
+                              </button>
+                              <button 
+                                onClick={() => deleteProduct(prod.id)}
+                                className="p-2 bg-white hover:bg-red-50 text-neutral-700 hover:text-red-600 rounded border border-neutral-200 transition-colors"
+                                title="Delete"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                  </div>
+                )}
+
+              </div>
+            )}
+          </section>
+        )}
+
+      </main>
+
+      {}
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-xs" onClick={() => setIsCartOpen(false)} />
+          <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div className="w-screen max-w-md bg-white flex flex-col justify-between shadow-2xl">
+              
+              {/* Header Drawer */}
+              <div className="p-6 border-b border-[#EAE6DF] flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <ShoppingBag className="w-5 h-5 text-[#D4AF37]" />
+                  <h2 className="font-serif text-lg font-bold uppercase tracking-wider text-neutral-900">The Luxury Bag</h2>
+                </div>
+                <button 
+                  onClick={() => setIsCartOpen(false)}
+                  className="p-1 rounded-full hover:bg-neutral-100 transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Checkout Progress Tracker */}
+              {cart.length > 0 && (
+                <div className="bg-[#FAF9F6] border-b border-[#EAE6DF] py-3 px-6 flex justify-around text-center text-[10px] uppercase font-bold tracking-widest text-neutral-400">
+                  <span className={`${checkoutStep === 'cart' ? 'text-[#D4AF37]' : ''}`}>1. Review Bag</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                  <span className={`${checkoutStep === 'details' ? 'text-[#D4AF37]' : ''}`}>2. Shipping Atelier</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                  <span>3. Receipt Confirmation</span>
+                </div>
+              )}
+
+              {/* Dynamic Body Content */}
+              <div className="flex-grow p-6 overflow-y-auto">
+                {cart.length === 0 && checkoutStep !== 'success' ? (
+                  <div className="text-center py-20">
+                    <ShoppingBag className="w-12 h-12 text-[#EAE6DF] mx-auto mb-4" />
+                    <p className="text-neutral-500 font-light mb-6">Your luxury shopping bag is currently empty.</p>
+                    <button 
+                      onClick={() => { setIsCartOpen(false); navigateTo('shop'); }}
+                      className="px-6 py-3 bg-black text-[#D4AF37] text-xs font-semibold uppercase tracking-widest"
+                    >
+                      Browse Masterpieces
+                    </button>
+                  </div>
+                ) : (
+                  
+                  /* STEP A: ITEM LIST REVIEW */
+                  checkoutStep === 'cart' ? (
+                    <div className="space-y-6">
+                      {cart.map(item => (
+                        <div key={item.cartId} className="flex items-start space-x-4 border-b border-neutral-100 pb-4 last:border-0">
+                          <img src={item.image} alt={item.name} className="w-16 h-20 object-cover rounded-md border border-neutral-200" />
+                          <div className="flex-grow">
+                            <h4 className="font-serif text-sm font-semibold text-neutral-900">{item.name}</h4>
+                            <p className="text-xs text-neutral-400 mt-0.5">Size Selected: <span className="font-bold text-[#D4AF37]">{item.selectedSize}</span></p>
+                            <span className="text-xs text-[#D4AF37] font-semibold mt-1 block">₹{item.price.toLocaleString('en-IN')}</span>
+                            
+                            {/* Quantity Controls */}
+                            <div className="flex items-center space-x-2 mt-3">
+                              <button 
+                                onClick={() => updateCartQty(item.cartId, -1)}
+                                className="p-1 border border-neutral-300 rounded hover:bg-neutral-50"
+                              >
+                                <Minus className="w-3 h-3" />
+                              </button>
+                              <span className="text-xs font-bold text-neutral-800 w-6 text-center">{item.qty}</span>
+                              <button 
+                                onClick={() => updateCartQty(item.cartId, 1)}
+                                className="p-1 border border-neutral-300 rounded hover:bg-[#FAF9F6]"
+                              >
+                                <Plus className="w-3 h-3" />
+                              </button>
+                            </div>
+                          </div>
+
+                          <button 
+                            onClick={() => removeFromCart(item.cartId)}
+                            className="p-1.5 text-neutral-400 hover:text-red-500 rounded hover:bg-neutral-50 transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  ) : 
+
+                  /* STEP B: SHIPPING FORM */
+                  checkoutStep === 'details' ? (
+                    <form onSubmit={handleCheckout} className="space-y-4">
+                      <h3 className="font-serif text-base font-semibold text-neutral-800 mb-2">Delivery Credentials</h3>
+                      <div>
+                        <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Drape Customer Name</label>
+                        <input 
+                          type="text" 
+                          required
+                          value={customerName}
+                          onChange={(e) => setCustomerName(e.target.value)}
+                          className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[#D4AF37]" 
+                          placeholder="e.g. Diya Sen"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Mobile Contact Phone</label>
+                        <input 
+                          type="tel" 
+                          required
+                          value={customerPhone}
+                          onChange={(e) => setCustomerPhone(e.target.value)}
+                          className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-sm focus:outline-none" 
+                          placeholder="e.g. 9876543210"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs uppercase tracking-wider text-neutral-500 font-bold block mb-1">Destination Shipping Address</label>
+                        <textarea 
+                          rows="3" 
+                          required
+                          value={customerAddress}
+                          onChange={(e) => setCustomerAddress(e.target.value)}
+                          className="w-full bg-[#FAF9F6] border border-neutral-300 rounded-md px-4 py-2.5 text-sm focus:ring-1 focus:ring-[#D4AF37]" 
+                          placeholder="Provide complete residential street details"
+                        ></textarea>
+                      </div>
+
+                      <div className="bg-[#FAF9F6] p-4 rounded-lg border border-[#EAE6DF] text-xs space-y-2 mt-4 text-neutral-600">
+                        <div className="flex justify-between font-bold text-neutral-800">
+                          <span>Dispatch Atelier Location:</span>
+                          <span>Malakpet, Hyderabad</span>
+                        </div>
+                        <p className="leading-relaxed">Your order package will be dispatched securely from our luxury Hyderabad office boutique within 24 working hours.</p>
+                      </div>
+                    </form>
+                  ) : 
+
+                  /* STEP C: ORDER PLACEMENT SUCCESS */
+                  (
+                    <div className="text-center py-10 space-y-6">
+                      <div className="w-16 h-16 rounded-full bg-green-50 border-2 border-green-500 flex items-center justify-center mx-auto text-green-500 animate-bounce">
+                        <Check className="w-8 h-8" />
+                      </div>
+                      <div>
+                        <h3 className="font-serif text-2xl font-semibold text-neutral-900">Order successfully Transmitted!</h3>
+                        <p className="text-xs text-neutral-400 mt-1">Our designers are selecting and finishing your drapes.</p>
+                      </div>
+
+                      {lastCompletedOrder && (
+                        <div className="bg-[#FAF9F6] border border-[#EAE6DF] rounded-xl p-5 text-left text-xs space-y-3">
+                          <div className="border-b border-[#EAE6DF] pb-2 mb-2 flex justify-between items-center">
+                            <span className="font-bold text-[#D4AF37]">RECEIPT {lastCompletedOrder.id}</span>
+                            <span className="text-neutral-400">{lastCompletedOrder.date}</span>
+                          </div>
+                          <div>
+                            <span className="text-neutral-400 block">Deliver To:</span>
+                            <span className="font-bold text-neutral-800">{lastCompletedOrder.name}</span>
+                            <span className="text-neutral-500 block">{lastCompletedOrder.phone}</span>
+                            <span className="text-neutral-500 block truncate">{lastCompletedOrder.address}</span>
+                          </div>
+                          <div>
+                            <span className="text-neutral-400 block mb-1">Acquired Items:</span>
+                            {lastCompletedOrder.items.map((it, idx) => (
+                              <div key={idx} className="flex justify-between py-0.5 font-medium">
+                                <span>{it.name} ({it.size}) x {it.qty}</span>
+                                <span className="text-neutral-800">₹{(it.price * it.qty).toLocaleString('en-IN')}</span>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="border-t border-[#EAE6DF] pt-2 flex justify-between items-center text-sm font-bold">
+                            <span className="text-neutral-800">Estimated Total:</span>
+                            <span className="text-[#D4AF37]">₹{lastCompletedOrder.total.toLocaleString('en-IN')}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      <button 
+                        onClick={() => {
+                          setIsCartOpen(false);
+                          setCheckoutStep('cart');
+                          setLastCompletedOrder(null);
+                          navigateTo('shop');
+                        }}
+                        className="w-full bg-black text-[#D4AF37] font-semibold py-3 uppercase tracking-widest text-xs hover:bg-[#D4AF37] hover:text-black transition-colors"
+                      >
+                        Acquire More Designs
+                      </button>
+                    </div>
+                  )
+                )}
+              </div>
+
+              {/* Drawer Footer controls */}
+              {cart.length > 0 && checkoutStep !== 'success' && (
+                <div className="p-6 border-t border-[#EAE6DF] bg-[#FAF9F6] space-y-4">
+                  <div className="flex justify-between items-center font-serif text-lg font-bold">
+                    <span className="text-neutral-800">Bag Subtotal:</span>
+                    <span className="text-[#D4AF37]">₹{cartTotal.toLocaleString('en-IN')}</span>
+                  </div>
+                  
+                  {checkoutStep === 'cart' ? (
+                    <button 
+                      onClick={() => setCheckoutStep('details')}
+                      className="w-full bg-black hover:bg-[#D4AF37] text-white hover:text-black transition-colors font-semibold py-3.5 uppercase tracking-widest text-xs flex items-center justify-center space-x-2"
+                    >
+                      <span>Proceed To Checkout Details</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <div className="flex space-x-2">
+                      <button 
+                        onClick={() => setCheckoutStep('cart')}
+                        className="w-1/3 border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-600 font-bold py-3 uppercase tracking-wider text-xs"
+                      >
+                        Back
+                      </button>
+                      <button 
+                        onClick={handleCheckout}
+                        className="w-2/3 bg-[#D4AF37] hover:bg-[#C5A880] text-black font-semibold py-3 uppercase tracking-widest text-xs"
+                      >
+                        Confirm Booking Receipt
+                      </button>
+                    </div>
+                  )}
+                  <p className="text-[10px] text-neutral-400 text-center">
+                    Secure checkout. Zero transaction fees. Free delivery inside Hyderabad metro.
+                  </p>
+                </div>
+              )}
+
+            </div>
+          </div>
+        </div>
+      )}
+
+      {}
+      <footer className="bg-[#1A1A1A] text-white border-t border-[#333] pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+          
+          {/* Brand Card Column */}
+          <div className="space-y-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-full border border-[#D4AF37] flex items-center justify-center bg-black/40">
+                <svg viewBox="0 0 100 100" className="w-6 h-6 text-[#D4AF37]">
+                  <text x="32" y="65" fontFamily="Cinzel, Georgia, serif" fontSize="48" fontWeight="bold" fill="#D4AF37">T</text>
+                  <path d="M 50,15 L 50,85 M 48,25 Q 56,50 64,25 Q 50,70 60,80" stroke="#D4AF37" strokeWidth="2" fill="none" />
+                </svg>
+              </div>
+              <div>
+                <span className="font-serif text-lg font-bold tracking-widest text-white block">THAVIKA</span>
+                <span className="text-[9px] tracking-[0.3em] text-[#C5A880] block font-bold uppercase">STUDIO</span>
+              </div>
+            </div>
+            
+            <p className="text-xs text-neutral-400 leading-relaxed font-light">
+              Premium tailored cotton fashion brand based in Hyderabad, India. Guided by timeless craftsmanship and standard fits, curated beautifully for everyday confidence.
+            </p>
+
+            <div className="pt-2 text-xs text-neutral-500 font-light">
+              © 2026 Thavika Studio. All Rights Reserved.
+            </div>
+          </div>
+
+          {/* Quick links Navigation */}
+          <div>
+            <h3 className="font-serif text-sm font-semibold uppercase tracking-widest text-[#D4AF37] mb-4">Navigations</h3>
+            <ul className="space-y-2.5 text-xs text-neutral-400 font-light uppercase tracking-widest">
+              <li><button onClick={() => navigateTo('home')} className="hover:text-white transition-colors">Home Page</button></li>
+              <li><button onClick={() => navigateTo('shop')} className="hover:text-white transition-colors">The Collections</button></li>
+              <li><button onClick={() => navigateTo('about')} className="hover:text-white transition-colors">The Heritage Story</button></li>
+              <li><button onClick={() => navigateTo('contact')} className="hover:text-white transition-colors">Salon & Atelier</button></li>
+              <li><button onClick={() => navigateTo('admin')} className="hover:text-white transition-colors">Admin Atelier Login</button></li>
+            </ul>
+          </div>
+
+          {/* Contact Details Panel */}
+          <div>
+            <h3 className="font-serif text-sm font-semibold uppercase tracking-widest text-[#D4AF37] mb-4">The Atelier Studio</h3>
+            <div className="space-y-3.5 text-xs text-neutral-400 font-light leading-relaxed">
+              <p className="flex items-start">
+                <MapPin className="w-4 h-4 text-[#D4AF37] mr-2.5 flex-shrink-0 mt-0.5" />
+                <span>
+                  16-11-16 Paras Villa, 3rd Floor,<br />
+                  Opposite Nishangi Global School,<br />
+                  Behind Moosrambag RTO,<br />
+                  Malakpet, Hyderabad 500036
+                </span>
+              </p>
+              <p className="flex items-center">
+                <Phone className="w-4 h-4 text-[#D4AF37] mr-2.5" />
+                <span className="font-bold text-white">+91 8955788502</span>
+              </p>
+              <p className="flex items-center text-[10px] text-neutral-500 font-bold uppercase">
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] mr-2.5" />
+                <span>Cotton Weaving Guild • Made In India</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Footnote Logo Citation */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#333] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+          <p>Hand-crafted with supreme Indian cotton. Visual Reference: WhatsApp Image 2026-06-21 at 13.18.04.jpeg.</p>
+          <div className="flex space-x-4">
+            <span className="hover:text-white cursor-pointer">Privacy Policy</span>
+            <span>•</span>
+            <span className="hover:text-white cursor-pointer">Sizing Terms</span>
+          </div>
+        </div>
+
+      </footer>
+
+    </div>
+  );
+}
